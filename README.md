@@ -4,7 +4,9 @@ Drop an access log on the page, write a rate limit rule, and see which clients i
 
 For backend, DevOps and security engineers. The log is read inside the browser tab. There is no server.
 
-## Try it
+**[Live demo](https://osmanalperenkaradag-eng.github.io/before429/)**: press **Try sample with milliseconds**, then **Run**.
+
+## Run it yourself
 
 Needs Node 24 or newer (built and tested with Node 26).
 
@@ -189,12 +191,12 @@ Measured in turns on the same evening, reading is about 36% slower than in the v
 
 Firefox and WebKit are Playwright's own builds. Download them once with `node node_modules/playwright-core/cli.js install firefox webkit`.
 
-## Publish it
+## Workflows
 
-Nothing is published yet, so there is no demo address. Two workflows are ready in `.github/workflows/`:
+The [live demo](https://osmanalperenkaradag-eng.github.io/before429/) is on GitHub Pages. There are two workflows in `.github/workflows/`:
 
 - `test.yml` runs the tests, the build and the Chrome check on every push and pull request.
-- `pages.yml` publishes the page on GitHub Pages, but only when you start it by hand. First set *Settings > Pages > Source* to "GitHub Actions", then choose *Actions > Publish to GitHub Pages > Run workflow*.
+- `pages.yml` publishes the page on GitHub Pages, but only when it is started by hand: *Actions > Publish to GitHub Pages > Run workflow*. In a fork, first set *Settings > Pages > Source* to "GitHub Actions".
 
 ## Code
 
