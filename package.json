@@ -1,0 +1,41 @@
+{
+  "name": "before429",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Replay an access log against a rate limit rule, in the browser, before the rule goes live.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "make-log": "node scripts/make-log.ts",
+    "bench": "node scripts/bench.ts",
+    "check:browser": "node scripts/check-browser.ts",
+    "check:limits": "node scripts/check-limits.ts",
+    "screenshots": "node scripts/screenshots.ts",
+    "validate:nginx": "node validation/validate-nginx.ts",
+    "validate:configs": "node validation/check-configs.ts",
+    "validate:paths": "node validation/compare-paths.ts",
+    "fetch:nasa": "node scripts/fetch-nasa.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
+}

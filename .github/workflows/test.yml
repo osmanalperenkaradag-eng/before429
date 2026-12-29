@@ -1,0 +1,24 @@
+# Unit tests, type check, build and a check in real Chrome, for every push and pull request.
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build # Includes the type check.
+      - run: npm run check:browser # Uses the Chrome that is already on this image.

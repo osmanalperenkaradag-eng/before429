@@ -1,0 +1,140 @@
+:root {
+  --text: #191919;
+  --text-soft: #595959;
+  --line: #d6d6d6;
+  --surface-soft: #f6f6f6;
+  --accent: #1b64be;
+  --error: #b3261e;
+  /* The first three colours of a palette checked for colour-blind readers. */
+  --allowed: #257de0;
+  --blocked: #f47230;
+  --delayed: #00b894;
+  /* The two timing estimates in the burst chart. */
+  --as-logged: #6b3fa0;
+  --evenly-spread: #00866b;
+  color: var(--text);
+  background: #fff;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { min-height: 100vh; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { margin: 0; font-size: 1.75rem; }
+h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+h3 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+h4 { margin: 1.5rem 0 0.25rem; font-size: 1rem; }
+section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+section > p, section > ul { max-width: 46rem; }
+.lead { margin: 0.25rem 0 0; color: var(--text-soft); }
+.help { margin: 0.25rem 0 0; color: var(--text-soft); font-size: 0.875rem; }
+
+:focus-visible, .button:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button.secondary { background: #fff; color: var(--accent); }
+.button:disabled { opacity: 0.6; cursor: default; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.drop-area { padding: 1.25rem; border: 2px dashed #8a8a8a; border-radius: 6px; }
+.drop-area p:first-child { margin-top: 0; }
+.drop-area .help { margin-top: 0.75rem; }
+
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.progress progress { flex: 1 1 10rem; accent-color: var(--accent); }
+
+.message { padding: 0.5rem 0.75rem; border-left: 4px solid; background: var(--surface-soft); }
+.message.error { border-color: var(--error); }
+.message.warning { border-color: #a15c00; }
+
+fieldset { min-width: 0; margin: 0 0 1rem; padding: 0.75rem 1rem 1rem; border: 1px solid var(--line); border-radius: 6px; }
+legend { padding: 0 0.25rem; font-weight: 600; }
+.field { margin-top: 0.75rem; }
+.field label { display: block; font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  max-width: 16rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.field textarea { display: block; max-width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
+.field [aria-invalid='true'] { border: 2px solid var(--error); }
+.help.field-error { color: var(--error); }
+.choice { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.75rem 0; }
+
+.side-by-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; }
+.side-by-side > * { min-width: 0; }
+
+.figures { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0 0 1rem; }
+.figures dt { color: var(--text-soft); font-size: 0.875rem; }
+.figures dd { margin: 0; }
+.figures strong { font-size: 1.5rem; }
+
+table { border-collapse: collapse; font-size: 0.9rem; }
+caption { padding-bottom: 0.25rem; color: var(--text-soft); text-align: left; }
+th, td { padding: 0.35rem 0.75rem 0.35rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+tbody th { font-weight: 400; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.client { font-family: ui-monospace, Consolas, monospace; }
+.hints { min-width: 14rem; }
+.table-scroll { overflow-x: auto; margin-top: 0.5rem; }
+.table-scroll.tall { max-height: 20rem; overflow-y: auto; }
+code { font-size: 0.85rem; overflow-wrap: anywhere; }
+pre { overflow-x: auto; margin: 0; padding: 1rem; border-radius: 6px; background: var(--surface-soft); font-size: 0.85rem; }
+details { margin-top: 0.75rem; }
+summary { cursor: pointer; color: var(--accent); }
+
+figure { margin: 1.5rem 0 0; }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.legend { display: flex; gap: 1rem; font-size: 0.875rem; }
+.swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; }
+.swatch.allowed { background: var(--allowed); }
+.swatch.blocked { background: var(--blocked); }
+.swatch.delayed { background: var(--delayed); }
+.axis { color: var(--text-soft); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.axis.ends { display: flex; justify-content: space-between; gap: 1rem; }
+svg { display: block; width: 100%; height: 10rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--text-soft); }
+rect.allowed { fill: var(--allowed); }
+rect.blocked { fill: var(--blocked); }
+rect.delayed { fill: var(--delayed); }
+rect.hover-area { fill: transparent; }
+g:hover rect.hover-area { fill: #ececec; }
+.readout { min-height: 1.5em; }
+
+.answers { padding: 0; list-style: none; }
+.answers li { margin: 0.5rem 0; }
+.answers strong { font-size: 1.25rem; }
+.burst-line { fill: none; stroke: var(--as-logged); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.burst-line.evenly-spread { stroke: var(--evenly-spread); stroke-dasharray: 6 4; }
+.burst-chart { overflow: visible; touch-action: pan-y; }
+.crosshair { stroke: var(--text-soft); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+svg.line-key { display: inline-block; width: 1.5rem; height: 0.25rem; border: 0; vertical-align: middle; }
+.answer-mark { position: relative; height: 1.3em; }
+.answer-mark span { position: absolute; white-space: nowrap; transform: translateX(-0.4em); }
+.answer-mark span.before { transform: translateX(calc(-100% + 0.4em)); }
+form + h3, .message + h3 { margin-top: 1.25rem; }
+fieldset > .button { margin-top: 0.75rem; }

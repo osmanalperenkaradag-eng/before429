@@ -1,0 +1,24 @@
+# Filled in by validate-nginx.ts. nginx keeps its default number of workers.
+worker_processes auto;
+events { worker_connections 1024; }
+
+http {
+    # The test sends made-up client addresses in a header, from this machine only.
+    set_real_ip_from 0.0.0.0/0;
+    real_ip_header X-Test-Client;
+
+    log_format detail '$arg_id $remote_addr $msec $request_time $limit_req_status';
+
+    # The format that the app shows to its users.
+    __APP_LOG_FORMAT__
+
+__ZONES__
+
+    server {
+        listen 80;
+        root /usr/share/nginx/html;
+
+        # "try_files" serves a real file. "return 200" would answer before limit_req runs.
+__LOCATIONS__
+    }
+}
